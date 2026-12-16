@@ -1,10 +1,37 @@
-<form
-  action="/feedback"
-  method="post"
-  class="mx-auto grid w-full max-w-3xl grid-cols-1 gap-5 p-4 sm:gap-6 sm:p-6 md:grid-cols-2"
->
-  <div>
-    <label for="feedback-name" class="mb-2 block text-sm font-medium text-slate-800">Ім’я</label>
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зворотний зв’язок — Ясний Погляд</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body class="feedback-page">
+<main class="feedback-layout flex min-h-screen items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+  <form
+    action="/feedback"
+    method="post"
+    aria-labelledby="feedback-title"
+    class="feedback-card mx-auto grid w-full max-w-xl grid-cols-1 gap-5 p-5 sm:gap-6 sm:p-8 md:grid-cols-2"
+  >
+    <div class="mb-1 md:col-span-2">
+      <h1 id="feedback-title" class="feedback-title">
+        Зворотний зв’язок
+      </h1>
+      <p class="feedback-intro mt-2 text-sm leading-6">
+        Будь ласка, заповніть поля форми.
+      </p>
+    </div>
+
+  <div class="md:col-span-2">
+    <label for="feedback-name" class="feedback-label mb-2 block text-sm">Ім’я</label>
     <input
       id="feedback-name"
       name="name"
@@ -12,13 +39,13 @@
       autocomplete="name"
       required
       aria-describedby="feedback-name-error"
-      class="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm transition-colors hover:border-slate-400 focus-visible:border-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-[invalid=true]:border-rose-600 aria-[invalid=true]:focus-visible:outline-rose-600 required:valid:border-emerald-600 required:valid:focus-visible:outline-emerald-600"
+      class="feedback-control min-h-12 w-full px-4 py-3 text-base shadow-sm"
     />
-    <p id="feedback-name-error" class="mt-1 text-sm text-rose-700 empty:hidden" aria-live="polite"></p>
+    <p id="feedback-name-error" class="feedback-error mt-1 text-sm empty:hidden" aria-live="polite"></p>
   </div>
 
   <div>
-    <label for="feedback-email" class="mb-2 block text-sm font-medium text-slate-800">Емейл</label>
+    <label for="feedback-email" class="feedback-label mb-2 block text-sm">Емейл</label>
     <input
       id="feedback-email"
       name="email"
@@ -26,59 +53,102 @@
       autocomplete="email"
       required
       aria-describedby="feedback-email-error"
-      class="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm transition-colors hover:border-slate-400 focus-visible:border-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-[invalid=true]:border-rose-600 aria-[invalid=true]:focus-visible:outline-rose-600 required:valid:border-emerald-600 required:valid:focus-visible:outline-emerald-600"
+      class="feedback-control min-h-12 w-full px-4 py-3 text-base shadow-sm"
     />
-    <p id="feedback-email-error" class="mt-1 text-sm text-rose-700 empty:hidden" aria-live="polite"></p>
+    <p id="feedback-email-error" class="feedback-error mt-1 text-sm empty:hidden" aria-live="polite"></p>
   </div>
 
   <div>
-    <label for="feedback-phone" class="mb-2 block text-sm font-medium text-slate-800">Телефон</label>
+    <label for="feedback-phone" class="feedback-label mb-2 block text-sm">Телефон</label>
     <input
       id="feedback-phone"
       name="phone"
       type="tel"
       autocomplete="tel"
       aria-describedby="feedback-phone-error"
-      class="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm transition-colors hover:border-slate-400 focus-visible:border-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-[invalid=true]:border-rose-600 aria-[invalid=true]:focus-visible:outline-rose-600"
+      class="feedback-control min-h-12 w-full px-4 py-3 text-base shadow-sm"
     />
-    <p id="feedback-phone-error" class="mt-1 text-sm text-rose-700 empty:hidden" aria-live="polite"></p>
+    <p id="feedback-phone-error" class="feedback-error mt-1 text-sm empty:hidden" aria-live="polite"></p>
   </div>
 
   <div class="md:col-span-2">
-    <label for="feedback-message" class="mb-2 block text-sm font-medium text-slate-800">Повідомлення</label>
+    <label for="feedback-message" class="feedback-label mb-2 block text-sm">Повідомлення</label>
     <textarea
       id="feedback-message"
       name="message"
       rows="5"
       required
       aria-describedby="feedback-message-error"
-      class="min-h-32 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm transition-colors hover:border-slate-400 focus-visible:border-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-[invalid=true]:border-rose-600 aria-[invalid=true]:focus-visible:outline-rose-600 required:valid:border-emerald-600 required:valid:focus-visible:outline-emerald-600"
+      class="feedback-control min-h-32 w-full px-4 py-3 text-base shadow-sm"
     ></textarea>
-    <p id="feedback-message-error" class="mt-1 text-sm text-rose-700 empty:hidden" aria-live="polite"></p>
+    <p id="feedback-message-error" class="feedback-error mt-1 text-sm empty:hidden" aria-live="polite"></p>
   </div>
 
   <div class="md:col-span-2">
-    <div class="flex items-start gap-2">
+    <div class="flex items-start gap-3">
       <input
         id="feedback-privacy"
         name="privacy_consent"
         type="checkbox"
         required
         aria-describedby="feedback-privacy-error"
-        class="mt-1 h-5 w-5 shrink-0 rounded border-slate-300 text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-rose-600 required:valid:accent-emerald-600"
+        class="feedback-checkbox mt-1 h-5 w-5 shrink-0 rounded"
       />
-      <label for="feedback-privacy" class="text-sm leading-6 text-slate-800">
+      <label for="feedback-privacy" class="feedback-label cursor-pointer text-sm leading-6">
         Погоджуюся з
-        <a href="/privacy-policy" class="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">політикою конфіденційності</a>
+        <a href="/privacy-policy" class="feedback-link font-medium underline underline-offset-2">політикою конфіденційності</a>
       </label>
     </div>
-    <p id="feedback-privacy-error" class="mt-1 text-sm text-rose-700 empty:hidden" aria-live="polite"></p>
+    <p id="feedback-privacy-error" class="feedback-error mt-1 text-sm empty:hidden" aria-live="polite"></p>
   </div>
 
   <button
     type="submit"
-    class="min-h-12 w-full rounded-lg bg-blue-700 px-5 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 active:bg-blue-900 md:col-span-2"
+    class="feedback-submit min-h-12 w-full px-5 py-3 text-base font-semibold shadow-sm md:col-span-2"
   >
     Надіслати
   </button>
-</form>
+  </form>
+</main>
+
+<dialog
+  id="successDialog"
+  aria-modal="true"
+  aria-labelledby="successDialogTitle"
+  aria-describedby="successDialogMessage"
+  class="feedback-dialog fixed inset-0 m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto p-0"
+>
+  <div class="p-6 text-center sm:p-8">
+    <div
+      class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"
+      aria-hidden="true"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        class="h-6 w-6"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6" />
+      </svg>
+    </div>
+    <h2 id="successDialogTitle" class="text-xl font-semibold">Дякуємо!</h2>
+    <p id="successDialogMessage" class="mt-2 text-sm leading-6 text-slate-600">
+      Форму успішно перевірено. Це демонстрація: дані на сервер не надсилалися.
+    </p>
+    <button
+      id="closeSuccessDialog"
+      type="button"
+      autofocus
+      class="feedback-submit mt-6 min-h-12 w-full px-5 py-3 font-semibold"
+    >
+      Закрити
+    </button>
+  </div>
+</dialog>
+
+<script src="assets/js/validation.js" defer></script>
+</body>
+</html>
