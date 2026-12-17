@@ -9,7 +9,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="./feedback-form/assets/js/validation.js" defer></script>
+    <script src="./feedback-form/js/widget.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
 </head>
 <body>
     <div class="page">
@@ -27,7 +33,7 @@
             </nav>
 
             <div class="flex items-center justify-end gap-2 md:flex-1 md:gap-3">
-                <a class="hidden min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg bg-[#00B884] px-3 font-semibold text-[#111619] transition-colors hover:bg-[#009e71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2 md:flex" href="#constructor">Створити окуляри</a>
+                <a class="hidden min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg bg-[#00B884] px-3 font-semibold text-[#111619] transition-colors hover:bg-[#009e71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2 md:flex" href="#configurator">Створити окуляри</a>
                 <button class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[#111619] p-2 text-white transition-colors hover:bg-[#283236] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" type="button">
                     <img src="assets/icons/Shoping-cart.png" alt="Кошик" width="24" height="24">
                 </button>
@@ -46,7 +52,7 @@
                         <a class="flex min-h-[44px] items-center rounded-md px-3 text-sm text-[#111619] transition-colors hover:bg-[#f1f3f5] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#why-us">Про майстерню</a>
                         <a class="flex min-h-[44px] items-center rounded-md px-3 text-sm text-[#111619] transition-colors hover:bg-[#f1f3f5] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#testimonials">Відгуки</a>
                         <a class="flex min-h-[44px] items-center rounded-md px-3 text-sm text-[#111619] transition-colors hover:bg-[#f1f3f5] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#location">Контакти</a>
-                        <a class="flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-3 font-semibold text-[#111619] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#constructor">Створити окуляри</a>
+                        <a class="flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-3 font-semibold text-[#111619] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#configurator">Створити окуляри</a>
                     </nav>
                 </details>
             </div>
@@ -118,10 +124,47 @@
                 <div class="preview-copy">
                     <p class="eyebrow">3D-примірка</p>
                     <h2 id="preview-title">Спробуй базову модель у 3D та переходь до повної кастомізації</h2>
-                    <a class="button btn-accent" href="#constructor">Відкрити повний 3D-конструктор</a>
+                    <a class="button btn-accent" href="#configurator">Відкрити повний 3D-конструктор</a>
                 </div>
                 <div class="image-placeholder model-preview" role="img" aria-label="Інтерактивна 3D-модель титанової оправи з оглядом на 360 градусів">
                     <img src="assets/images/3d-model-preview.png" alt="" aria-hidden="true" width="2400" height="1792" loading="lazy">
+                </div>
+                <div id="configurator" class="mt-8 rounded-2xl border border-[#DEE2E6] bg-white p-5 shadow-sm sm:p-8" tabindex="-1">
+                    <div class="mb-8 text-center">
+                        <p class="font-[var(--font-mono)] text-xs font-semibold uppercase tracking-wider text-[#007B59]">Ваша оправа — ваш вибір</p>
+                        <h2 class="mt-2 font-[var(--font-heading)] text-3xl font-semibold text-[#111619]">Калькулятор вартості кастомних окулярів</h2>
+                    </div>
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                        <div>
+                            <label for="glasses-qty" class="mb-2 block text-sm font-medium text-[#111619]">Кількість пар</label>
+                            <input id="glasses-qty" name="glasses-qty" type="number" min="1" max="10" step="1" value="1" required aria-describedby="error-qty" class="min-h-[44px] w-full rounded-lg border border-[#DEE2E6] bg-white px-4 py-3 text-base shadow-sm focus:border-[#00B884] focus:outline-none focus:ring-2 focus:ring-[#00B884]/20">
+                            <p id="error-qty" class="mt-1 text-sm text-[#5C646C]" aria-live="polite"></p>
+                        </div>
+                        <div>
+                            <label for="frame-material" class="mb-2 block text-sm font-medium text-[#111619]">Матеріал оправи</label>
+                            <select id="frame-material" name="frame-material" class="min-h-[44px] w-full rounded-lg border border-[#DEE2E6] bg-white px-4 py-3 text-base shadow-sm focus:border-[#00B884] focus:outline-none focus:ring-2 focus:ring-[#00B884]/20">
+                                <option value="acetate">Ацетат</option>
+                                <option value="titanium">Титан</option>
+                                <option value="wood">Дерево</option>
+                            </select>
+                        </div>
+                        <fieldset class="sm:col-span-2">
+                            <legend class="mb-3 text-sm font-medium text-[#111619]">Тип лінз</legend>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                                <label for="lens-standard" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-[#DEE2E6] bg-[#F4F3EF] px-4 py-3 text-sm"><input id="lens-standard" name="lens-type" type="radio" value="standard" checked class="h-4 w-4 accent-[#00B884]">Звичайні</label>
+                                <label for="lens-photochromic" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-[#DEE2E6] bg-[#F4F3EF] px-4 py-3 text-sm"><input id="lens-photochromic" name="lens-type" type="radio" value="photochromic" class="h-4 w-4 accent-[#00B884]">Фотохром</label>
+                                <label for="lens-polarized" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-[#DEE2E6] bg-[#F4F3EF] px-4 py-3 text-sm"><input id="lens-polarized" name="lens-type" type="radio" value="polarized" class="h-4 w-4 accent-[#00B884]">Поляризація</label>
+                            </div>
+                        </fieldset>
+                        <div class="space-y-3 sm:col-span-2">
+                            <label for="opt-bluelight" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-[#DEE2E6] px-4 py-3 text-sm"><input id="opt-bluelight" name="opt-bluelight" type="checkbox" class="h-4 w-4 accent-[#00B884]">Покриття Blue-Light</label>
+                            <label for="opt-engraving" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-[#DEE2E6] px-4 py-3 text-sm"><input id="opt-engraving" name="opt-engraving" type="checkbox" class="h-4 w-4 accent-[#00B884]">Індивідуальне гравіювання</label>
+                        </div>
+                        <div class="rounded-xl bg-[#F4F3EF] p-5 sm:col-span-2 sm:flex sm:items-center sm:justify-between">
+                            <h3 class="text-lg font-semibold text-[#111619]">Загальна вартість</h3>
+                            <output id="total-price" name="total-price" class="mt-2 block text-2xl font-bold text-[#007B59] sm:mt-0" aria-live="polite">— грн</output>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -147,7 +190,7 @@
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#DEE2E6] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00B884] hover:shadow-xl">
                         <div class="aspect-[4/3] overflow-hidden bg-[#F4F3EF] p-4">
-                            <img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/3d-model-preview.png" alt="Кастомна оправа Форма 01 з титану та біоацетату" width="2400" height="1792" loading="lazy">
+                            <a data-fancybox="collection" href="assets/images/3d-model-preview.png" class="block h-full w-full cursor-zoom-in"><img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/3d-model-preview.png" alt="Кастомна оправа Форма 01 з титану та біоацетату" width="2400" height="1792" loading="lazy"></a>
                         </div>
                         <div class="flex flex-1 flex-col p-5">
                             <span class="inline-flex min-h-[32px] w-fit items-center gap-2 rounded-full bg-[#E8F7F1] px-3 text-sm font-medium text-[#007B59]"><span class="h-2 w-2 rounded-full bg-[#00B884]" aria-hidden="true"></span>В наявності</span>
@@ -157,12 +200,12 @@
                                 <div><p class="text-xs text-[#5C646C]">Параметри</p><p class="mt-1 font-[var(--font-mono)] text-sm text-[#111619]">52□18-145</p></div>
                                 <p class="font-[var(--font-heading)] text-xl font-semibold text-[#111619]">4 800 грн</p>
                             </div>
-                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#constructor">Налаштувати в 3D</a>
+                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#configurator">Налаштувати в 3D</a>
                         </div>
                     </article>
                     <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#DEE2E6] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00B884] hover:shadow-xl">
                         <div class="aspect-[4/3] overflow-hidden bg-[#F4F3EF] p-4">
-                            <img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/hero_bg.png" alt="Кастомна оправа Форма 02 з титану та біоацетату" width="1366" height="768" loading="lazy">
+                            <a data-fancybox="collection" href="assets/images/hero_bg.png" class="block h-full w-full cursor-zoom-in"><img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/hero_bg.png" alt="Кастомна оправа Форма 02 з титану та біоацетату" width="1366" height="768" loading="lazy"></a>
                         </div>
                         <div class="flex flex-1 flex-col p-5">
                             <span class="inline-flex min-h-[32px] w-fit items-center gap-2 rounded-full bg-[#E8F7F1] px-3 text-sm font-medium text-[#007B59]"><span class="h-2 w-2 rounded-full bg-[#00B884]" aria-hidden="true"></span>В наявності</span>
@@ -172,12 +215,12 @@
                                 <div><p class="text-xs text-[#5C646C]">Параметри</p><p class="mt-1 font-[var(--font-mono)] text-sm text-[#111619]">52□18-145</p></div>
                                 <p class="font-[var(--font-heading)] text-xl font-semibold text-[#111619]">4 800 грн</p>
                             </div>
-                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#constructor">Налаштувати в 3D</a>
+                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#configurator">Налаштувати в 3D</a>
                         </div>
                     </article>
                     <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#DEE2E6] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00B884] hover:shadow-xl">
                         <div class="aspect-[4/3] overflow-hidden bg-[#F4F3EF] p-4">
-                            <img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/hero_bg-phone2.png" alt="Кастомна оправа Форма 03 з титану та біоацетату" width="688" height="768" loading="lazy">
+                            <a data-fancybox="collection" href="assets/images/hero_bg-phone2.png" class="block h-full w-full cursor-zoom-in"><img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/hero_bg-phone2.png" alt="Кастомна оправа Форма 03 з титану та біоацетату" width="688" height="768" loading="lazy"></a>
                         </div>
                         <div class="flex flex-1 flex-col p-5">
                             <span class="inline-flex min-h-[32px] w-fit items-center gap-2 rounded-full bg-[#E8F7F1] px-3 text-sm font-medium text-[#007B59]"><span class="h-2 w-2 rounded-full bg-[#00B884]" aria-hidden="true"></span>В наявності</span>
@@ -187,12 +230,12 @@
                                 <div><p class="text-xs text-[#5C646C]">Параметри</p><p class="mt-1 font-[var(--font-mono)] text-sm text-[#111619]">52□18-145</p></div>
                                 <p class="font-[var(--font-heading)] text-xl font-semibold text-[#111619]">4 800 грн</p>
                             </div>
-                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#constructor">Налаштувати в 3D</a>
+                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#configurator">Налаштувати в 3D</a>
                         </div>
                     </article>
                     <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#DEE2E6] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00B884] hover:shadow-xl">
                         <div class="aspect-[4/3] overflow-hidden bg-[#F4F3EF] p-4">
-                            <img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/3d-model-preview.png" alt="Кастомна оправа Форма 04 з титану та біоацетату" width="2400" height="1792" loading="lazy">
+                            <a data-fancybox="collection" href="assets/images/3d-model-preview.png" class="block h-full w-full cursor-zoom-in"><img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/3d-model-preview.png" alt="Кастомна оправа Форма 04 з титану та біоацетату" width="2400" height="1792" loading="lazy"></a>
                         </div>
                         <div class="flex flex-1 flex-col p-5">
                             <span class="inline-flex min-h-[32px] w-fit items-center gap-2 rounded-full bg-[#E8F7F1] px-3 text-sm font-medium text-[#007B59]"><span class="h-2 w-2 rounded-full bg-[#00B884]" aria-hidden="true"></span>В наявності</span>
@@ -202,12 +245,12 @@
                                 <div><p class="text-xs text-[#5C646C]">Параметри</p><p class="mt-1 font-[var(--font-mono)] text-sm text-[#111619]">52□18-145</p></div>
                                 <p class="font-[var(--font-heading)] text-xl font-semibold text-[#111619]">4 800 грн</p>
                             </div>
-                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#constructor">Налаштувати в 3D</a>
+                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#configurator">Налаштувати в 3D</a>
                         </div>
                     </article>
                     <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#DEE2E6] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00B884] hover:shadow-xl">
                         <div class="aspect-[4/3] overflow-hidden bg-[#F4F3EF] p-4">
-                            <img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/hero_bg.png" alt="Кастомна оправа Форма 05 з титану та біоацетату" width="1366" height="768" loading="lazy">
+                            <a data-fancybox="collection" href="assets/images/hero_bg.png" class="block h-full w-full cursor-zoom-in"><img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/hero_bg.png" alt="Кастомна оправа Форма 05 з титану та біоацетату" width="1366" height="768" loading="lazy"></a>
                         </div>
                         <div class="flex flex-1 flex-col p-5">
                             <span class="inline-flex min-h-[32px] w-fit items-center gap-2 rounded-full bg-[#E8F7F1] px-3 text-sm font-medium text-[#007B59]"><span class="h-2 w-2 rounded-full bg-[#00B884]" aria-hidden="true"></span>В наявності</span>
@@ -217,12 +260,12 @@
                                 <div><p class="text-xs text-[#5C646C]">Параметри</p><p class="mt-1 font-[var(--font-mono)] text-sm text-[#111619]">52□18-145</p></div>
                                 <p class="font-[var(--font-heading)] text-xl font-semibold text-[#111619]">4 800 грн</p>
                             </div>
-                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#constructor">Налаштувати в 3D</a>
+                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#configurator">Налаштувати в 3D</a>
                         </div>
                     </article>
                     <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#DEE2E6] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00B884] hover:shadow-xl">
                         <div class="aspect-[4/3] overflow-hidden bg-[#F4F3EF] p-4">
-                            <img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/hero_bg-phone2.png" alt="Кастомна оправа Форма 06 з титану та біоацетату" width="688" height="768" loading="lazy">
+                            <a data-fancybox="collection" href="assets/images/hero_bg-phone2.png" class="block h-full w-full cursor-zoom-in"><img class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" src="assets/images/hero_bg-phone2.png" alt="Кастомна оправа Форма 06 з титану та біоацетату" width="688" height="768" loading="lazy"></a>
                         </div>
                         <div class="flex flex-1 flex-col p-5">
                             <span class="inline-flex min-h-[32px] w-fit items-center gap-2 rounded-full bg-[#E8F7F1] px-3 text-sm font-medium text-[#007B59]"><span class="h-2 w-2 rounded-full bg-[#00B884]" aria-hidden="true"></span>В наявності</span>
@@ -232,7 +275,7 @@
                                 <div><p class="text-xs text-[#5C646C]">Параметри</p><p class="mt-1 font-[var(--font-mono)] text-sm text-[#111619]">52□18-145</p></div>
                                 <p class="font-[var(--font-heading)] text-xl font-semibold text-[#111619]">4 800 грн</p>
                             </div>
-                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#constructor">Налаштувати в 3D</a>
+                            <a class="mt-5 flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-4 font-[var(--font-primary)] font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" href="#configurator">Налаштувати в 3D</a>
                         </div>
                     </article>
                 </div>
@@ -268,19 +311,26 @@
                     <h2 id="testimonials-title">Досвід, що допомагає обрати</h2>
                     <p>Нижче наведені приклади відгуків для навчального макета, а не підтверджені відгуки реальних клієнтів.</p>
                 </div>
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-                    <article class="rounded-2xl border border-[#DEE2E6] bg-white p-6">
+                <div class="relative">
+                    <div class="swiper reviews-swiper">
+                        <div class="swiper-wrapper">
+                    <article class="swiper-slide rounded-2xl border border-[#DEE2E6] bg-white p-6">
                         <p class="mb-4 font-[var(--font-mono)] text-xs uppercase tracking-wider text-[#007B59]">Титан і гравіювання · приклад</p>
                         <blockquote class="text-[#111619]">«Замовляв безгвинтову оправу з титану з індивідуальним гравіюванням ініціалів — вага майже не відчувається, а 3D-перегляд точно передав текстуру».</blockquote>
                     </article>
-                    <article class="rounded-2xl border border-[#DEE2E6] bg-white p-6">
+                    <article class="swiper-slide rounded-2xl border border-[#DEE2E6] bg-white p-6">
                         <p class="mb-4 font-[var(--font-mono)] text-xs uppercase tracking-wider text-[#007B59]">Лінзи за рецептом · приклад</p>
                         <blockquote class="text-[#111619]">«Завантажила фото рецепта прямо в конструкторі — система автоматично підібрала лінзи blue-blocker без зайвих дзвінків, ціна оновилася одразу».</blockquote>
                     </article>
-                    <article class="rounded-2xl border border-[#DEE2E6] bg-white p-6">
+                    <article class="swiper-slide rounded-2xl border border-[#DEE2E6] bg-white p-6">
                         <p class="mb-4 font-[var(--font-mono)] text-xs uppercase tracking-wider text-[#007B59]">AR-примірка · приклад</p>
                         <blockquote class="text-[#111619]">«Віртуальна примірка через камеру допомогла обрати форму під риси обличчя ще до оформлення замовлення».</blockquote>
                     </article>
+                        </div>
+                        <div class="reviews-pagination"></div>
+                    </div>
+                    <button type="button" class="reviews-prev" aria-label="Попередній відгук">‹</button>
+                    <button type="button" class="reviews-next" aria-label="Наступний відгук">›</button>
                 </div>
             </section>
 
@@ -291,27 +341,44 @@
                         <h2 id="consultation-title">Допоможемо підібрати оправу й лінзи</h2>
                         <p class="mt-4">Залиште контакти та питання — обговоримо форму, матеріали й параметри рецепта.</p>
                     </div>
-                    <form class="grid grid-cols-1 gap-4 rounded-2xl border border-[#DEE2E6] bg-white p-5 sm:p-6" action="mailto:hello@yasnyy.com" method="post" enctype="text/plain">
+                    <form id="feedbackForm" class="grid grid-cols-1 gap-4 rounded-2xl border border-[#DEE2E6] bg-white p-5 sm:p-6" action="mailto:hello@yasnyy.com" method="post" enctype="text/plain">
                         <div>
                             <label class="mb-1 block font-medium text-[#111619]" for="customer-name">Ім'я</label>
-                            <input class="min-h-[44px] w-full rounded-lg border border-[#DEE2E6] bg-white px-3 text-[#111619] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#00B884]" id="customer-name" name="Ім'я" type="text" autocomplete="name" required>
+                            <input class="min-h-[44px] w-full rounded-lg border border-[#DEE2E6] bg-white px-3 text-[#111619] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#00B884]" id="feedback-name" name="Ім'я" type="text" autocomplete="name" required aria-describedby="username-error">
+                            <span id="username-error" class="mt-1 block text-sm text-red-600" aria-live="polite" hidden></span>
                         </div>
                         <div>
                             <label class="mb-1 block font-medium text-[#111619]" for="customer-contact">Телефон або Telegram/Email</label>
-                            <input class="min-h-[44px] w-full rounded-lg border border-[#DEE2E6] bg-white px-3 text-[#111619] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#00B884]" id="customer-contact" name="Контакт" type="text" placeholder="+380… або @username" required>
+                            <input class="min-h-[44px] w-full rounded-lg border border-[#DEE2E6] bg-white px-3 text-[#111619] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#00B884]" id="feedback-phone" name="Контакт" type="text" placeholder="+380… або @username" required aria-describedby="phone-error">
+                            <span id="phone-error" class="mt-1 block text-sm text-red-600" aria-live="polite" hidden></span>
                         </div>
                         <div>
                             <label class="mb-1 block font-medium text-[#111619]" for="customer-comment">Коментар або параметри рецепта</label>
-                            <textarea class="min-h-[44px] w-full rounded-lg border border-[#DEE2E6] bg-white px-3 py-2 text-[#111619] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#00B884]" id="customer-comment" name="Коментар або параметри рецепта" rows="4" placeholder="Розкажіть, які окуляри шукаєте"></textarea>
+                            <textarea class="min-h-[44px] w-full rounded-lg border border-[#DEE2E6] bg-white px-3 py-2 text-[#111619] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#00B884]" id="feedback-message" name="Коментар або параметри рецепта" rows="4" placeholder="Розкажіть, які окуляри шукаєте" aria-describedby="message-error"></textarea>
+                            <span id="message-error" class="mt-1 block text-sm text-red-600" aria-live="polite" hidden></span>
                         </div>
                         <div>
                             <label class="mb-1 block font-medium text-[#111619]" for="prescription-upload">Фото або PDF рецепта (необов'язково)</label>
                             <input class="min-h-[44px] w-full rounded-lg border border-[#DEE2E6] bg-white p-2 text-sm text-[#111619] file:mr-3 file:min-h-[36px] file:rounded-md file:border-0 file:bg-[#F4F3EF] file:px-3" id="prescription-upload" name="Рецепт" type="file" accept="image/*,.pdf">
                             <p class="mt-1 text-sm text-[#5C646C]">Якщо додаєте файл, прикріпіть його до листа вручну після натискання кнопки.</p>
                         </div>
+                        <div>
+                            <label class="flex items-start gap-3 text-sm text-[#111619]" for="feedback-privacy">
+                                <input id="feedback-privacy" name="privacy_consent" type="checkbox" required aria-describedby="agreement-error" class="mt-1 h-5 w-5 shrink-0">
+                                Погоджуюся з політикою конфіденційності
+                            </label>
+                            <span id="agreement-error" class="mt-1 block text-sm text-red-600" aria-live="polite" hidden></span>
+                        </div>
                         <button class="min-h-[44px] rounded-lg bg-[#00B884] px-5 font-semibold text-[#111619] transition-colors hover:bg-[#009E71] focus-visible:ring-[3px] focus-visible:ring-[#00B884] focus-visible:ring-offset-2" type="submit">Отримати консультацію</button>
                         <p class="text-sm text-[#5C646C]">Надсилання відкриє ваш поштовий застосунок. Форма не передає дані на сервер.</p>
                     </form>
+                    <dialog id="successDialog" aria-modal="true" aria-labelledby="successDialogTitle" aria-describedby="successDialogMessage" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[#DEE2E6] p-0 shadow-xl">
+                        <div class="p-6 text-center sm:p-8">
+                            <h2 id="successDialogTitle" class="text-xl font-semibold text-[#111619]">Дякуємо!</h2>
+                            <p id="successDialogMessage" class="mt-2 text-sm leading-6 text-[#5C646C]">Форму успішно перевірено. Це демонстрація: дані на сервер не надсилалися.</p>
+                            <button id="closeSuccessDialog" type="button" autofocus class="mt-6 min-h-[44px] w-full rounded-lg bg-[#00B884] px-5 py-3 font-semibold text-[#111619]">Закрити</button>
+                        </div>
+                    </dialog>
                 </div>
             </section>
 
@@ -405,5 +472,93 @@
             </div>
         </div>
     </footer>
+    <style>
+        .reviews-swiper {
+            width: 100%;
+            padding: 0 8px 56px;
+        }
+        .reviews-swiper .swiper-slide {
+            height: auto;
+        }
+        .reviews-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+        .reviews-pagination .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+            background: rgba(17, 22, 25, 0.2);
+            opacity: 1;
+            transition: all 0.25s ease;
+        }
+        .reviews-pagination .swiper-pagination-bullet-active {
+            width: 26px;
+            border-radius: 9999px;
+            background: #00b884;
+        }
+        .reviews-prev,
+        .reviews-next {
+            position: absolute;
+            top: 45%;
+            z-index: 10;
+            display: flex;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #dee2e6;
+            border-radius: 50%;
+            background: #fff;
+            color: #007b59;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .reviews-prev { left: -22px; }
+        .reviews-next { right: -22px; }
+        @media (max-width: 767px) {
+            .reviews-prev { left: 4px; }
+            .reviews-next { right: 4px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reviews-pagination .swiper-pagination-bullet,
+            .reviews-swiper * {
+                transition: none !important;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (document.querySelector(".reviews-swiper") && typeof Swiper !== "undefined") {
+                new Swiper(".reviews-swiper", {
+                    slidesPerView: 1,
+                    spaceBetween: 24,
+                    loop: true,
+                    grabCursor: true,
+                    keyboard: { enabled: true },
+                    pagination: {
+                        el: ".reviews-pagination",
+                        clickable: true,
+                    },
+                    navigation: {
+                        nextEl: ".reviews-next",
+                        prevEl: ".reviews-prev",
+                    },
+                    breakpoints: {
+                        768: { slidesPerView: 2, spaceBetween: 24 },
+                        1024: { slidesPerView: 3, spaceBetween: 24 },
+                    },
+                    a11y: {
+                        prevSlideMessage: "Попередній відгук",
+                        nextSlideMessage: "Наступний відгук",
+                    },
+                });
+            }
+            if (typeof Fancybox !== "undefined") {
+                Fancybox.bind('[data-fancybox="collection"]');
+            }
+        });
+    </script>
 </body>
 </html>
