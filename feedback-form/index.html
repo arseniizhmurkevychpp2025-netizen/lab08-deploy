@@ -71,8 +71,9 @@
           </h2>
         </div>
 
-        <div class="swiper reviews-swiper pb-12">
-          <div class="swiper-wrapper">
+        <div class="relative px-10 sm:px-14">
+          <div class="swiper reviews-swiper pb-12">
+            <div class="swiper-wrapper">
             <!-- Слайд 1 -->
             <div class="swiper-slide flex h-auto flex-col justify-between rounded-2xl border border-[#111619]/10 bg-[#F4F3EF] p-6 shadow-sm">
               <div>
@@ -177,11 +178,12 @@
                 </div>
               </div>
             </div>
-          </div>
+            </div>
 
-          <div class="swiper-pagination reviews-pagination"></div>
-          <div class="swiper-button-prev !text-[#00B884]"></div>
-          <div class="swiper-button-next !text-[#00B884]"></div>
+            <div class="swiper-pagination reviews-pagination"></div>
+          </div>
+          <div class="swiper-button-prev left-0 top-1/2 !-mt-6 !text-[#00B884]" aria-label="Попередній відгук"></div>
+          <div class="swiper-button-next right-0 top-1/2 !-mt-6 !text-[#00B884]" aria-label="Наступний відгук"></div>
         </div>
       </div>
     </section>
@@ -237,6 +239,93 @@
               class="h-64 w-full cursor-zoom-in rounded-2xl object-cover transition duration-300 group-hover:scale-[1.03]"
             />
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="configurator" class="border-b border-[#111619]/10 bg-[#F4F3EF] py-16 text-[#111619]">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="mb-8 text-center">
+          <p class="text-xs font-mono font-medium uppercase tracking-[0.2em] text-[#00A878]">
+            Ваша оправа — ваш вибір
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#111619] sm:text-4xl">
+            Калькулятор вартості кастомних окулярів
+          </h2>
+        </div>
+
+        <div class="rounded-2xl border border-[#111619]/10 bg-white p-5 shadow-sm sm:p-8">
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+              <label for="glasses-qty" class="mb-2 block text-sm font-medium">
+                Кількість пар
+              </label>
+              <input
+                id="glasses-qty"
+                name="glasses-qty"
+                type="number"
+                min="1"
+                max="10"
+                step="1"
+                value="1"
+                required
+                aria-describedby="error-qty"
+                class="min-h-12 w-full rounded-lg border border-[#111619]/20 bg-white px-4 py-3 text-base shadow-sm focus:border-[#00A878] focus:outline-none focus:ring-2 focus:ring-[#00A878]/20"
+              />
+              <p id="error-qty" class="mt-1 text-sm text-[#111619]/70" aria-live="polite"></p>
+            </div>
+
+            <div>
+              <label for="frame-material" class="mb-2 block text-sm font-medium">
+                Матеріал оправи
+              </label>
+              <select
+                id="frame-material"
+                name="frame-material"
+                class="min-h-12 w-full rounded-lg border border-[#111619]/20 bg-white px-4 py-3 text-base shadow-sm focus:border-[#00A878] focus:outline-none focus:ring-2 focus:ring-[#00A878]/20"
+              >
+                <option value="acetate">Ацетат</option>
+                <option value="titanium">Титан</option>
+                <option value="wood">Дерево</option>
+              </select>
+            </div>
+
+            <fieldset class="sm:col-span-2">
+              <legend class="mb-3 text-sm font-medium">Тип лінз</legend>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <label for="lens-standard" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#111619]/10 bg-[#F4F3EF] px-4 py-3 text-sm">
+                  <input id="lens-standard" name="lens-type" type="radio" value="standard" checked class="h-4 w-4 accent-[#00A878]" />
+                  Звичайні
+                </label>
+                <label for="lens-photochromic" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#111619]/10 bg-[#F4F3EF] px-4 py-3 text-sm">
+                  <input id="lens-photochromic" name="lens-type" type="radio" value="photochromic" class="h-4 w-4 accent-[#00A878]" />
+                  Фотохром
+                </label>
+                <label for="lens-polarized" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#111619]/10 bg-[#F4F3EF] px-4 py-3 text-sm">
+                  <input id="lens-polarized" name="lens-type" type="radio" value="polarized" class="h-4 w-4 accent-[#00A878]" />
+                  Поляризація
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="space-y-3 sm:col-span-2">
+              <label for="opt-bluelight" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#111619]/10 px-4 py-3 text-sm">
+                <input id="opt-bluelight" name="opt-bluelight" type="checkbox" class="h-4 w-4 accent-[#00A878]" />
+                Покриття Blue-Light
+              </label>
+              <label for="opt-engraving" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-[#111619]/10 px-4 py-3 text-sm">
+                <input id="opt-engraving" name="opt-engraving" type="checkbox" class="h-4 w-4 accent-[#00A878]" />
+                Індивідуальне гравіювання
+              </label>
+            </div>
+
+            <div class="rounded-xl bg-[#F4F3EF] p-5 sm:col-span-2 sm:flex sm:items-center sm:justify-between">
+              <h3 class="text-lg font-semibold">Загальна вартість</h3>
+              <output id="total-price" name="total-price" class="mt-2 block text-2xl font-bold text-[#00A878] sm:mt-0" aria-live="polite">
+                — грн
+              </output>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -378,6 +467,7 @@
     </div>
   </dialog>
 
+  <script src="js/widget.js" defer></script>
   <script src="assets/js/validation.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
@@ -407,8 +497,8 @@
             1024: { slidesPerView: 3, spaceBetween: 32 },
           },
           navigation: {
-            nextEl: '.reviews-swiper .swiper-button-next',
-            prevEl: '.reviews-swiper .swiper-button-prev',
+            nextEl: '#reviews .swiper-button-next',
+            prevEl: '#reviews .swiper-button-prev',
           },
           pagination: {
             el: '.reviews-swiper .swiper-pagination',
