@@ -47,7 +47,7 @@ function initializeFormValidation() {
     },
     {
       field: privacyField,
-      error: document.getElementByById("agreement-error"),
+      error: document.getElementById("agreement-error"),
       valid: () => privacyField.checked,
       message: "Потрібно надати згоду з політикою конфіденційності.",
     },
