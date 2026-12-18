@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про майстерню — Ясний Погляд</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111619'/%3E%3Ccircle cx='10.5' cy='16' r='5' fill='none' stroke='%2300A878' stroke-width='2.5'/%3E%3Ccircle cx='21.5' cy='16' r='5' fill='none' stroke='%2300A878' stroke-width='2.5'/%3E%3Cline x1='15.5' y1='16' x2='16.5' y2='16' stroke='%2300A878' stroke-width='2.5'/%3E%3C/svg%3E">
+    <meta name="description" content="Дізнайтеся більше про майстерню кастомної оптики Ясний Погляд: безгвинтовий титан, біоацетат, OCR-перевірка рецепта та відеоогляд 3D-конструктора.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lab08-deploy.vercel.app/about.html">
+    <meta property="og:title" content="Про майстерню — Ясний Погляд">
+    <meta property="og:description" content="Дізнайтеся більше про майстерню кастомної оптики Ясний Погляд: безгвинтовий титан, біоацетат та OCR-перевірка рецепта.">
+    <meta property="og:image" content="https://lab08-deploy.vercel.app/assets/images/3d-model-preview.webp">
+    <meta property="og:locale" content="uk_UA">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="assets/js/cart.js" defer></script>
+    <script src="assets/js/theme.js" defer></script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        const vaScript = document.createElement('script');
+        vaScript.defer = true;
+        vaScript.src = '/_vercel/insights/script.js';
+        document.head.appendChild(vaScript);
+      }
+    </script>
+</head>
+<body class="bg-[#F8F9FA] text-[#111619] dark:bg-[#0F1215] dark:text-[#F0F6FC]">
+    <div class="page">
+        <header class="flex min-h-[64px] items-center justify-between gap-2 border-b border-[#dee2e6] bg-white py-2 dark:border-[#30363D] dark:bg-[#0F1215] md:min-h-[88px] md:gap-4">
+            <a class="flex min-h-[44px] shrink-0 items-center md:flex-1" href="index.html" aria-label="Ясний Погляд — на головну">
+                <img src="assets/icons/logo.svg" alt="Логотип майстерні кастомної оптики Ясний Погляд" width="80" height="36">
+            </a>
+
+            <nav class="hidden items-center justify-center gap-1 text-xs font-medium text-[#5c646c] dark:text-[#B1BAC4] md:flex md:flex-1 lg:gap-3 lg:text-sm" aria-label="Головна навігація">
+                <a class="flex min-h-[44px] items-center whitespace-nowrap px-1 transition-colors hover:text-[#007b59]" href="index.html">Головна</a>
+                <a class="flex min-h-[44px] items-center whitespace-nowrap px-1 transition-colors hover:text-[#007b59]" href="catalog.html">Каталог і 3D</a>
+                <a class="flex min-h-[44px] items-center whitespace-nowrap px-1 font-semibold text-[#007b59]" href="about.html" aria-current="page">Про майстерню</a>
+                <a class="flex min-h-[44px] items-center whitespace-nowrap px-1 transition-colors hover:text-[#007b59]" href="contacts.html">Контакти</a>
+            </nav>
+
+            <div class="flex items-center justify-end gap-2 md:flex-1 md:gap-3">
+                <a class="hidden min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg bg-[#00B884] px-3 font-semibold text-[#111619] transition-colors hover:bg-[#009e71] md:flex" href="catalog.html#configurator">Створити окуляри</a>
+                <button id="cart-button" class="relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[#111619] p-2 text-white transition-colors hover:bg-[#283236]" type="button" aria-label="Відкрити кошик">
+                    <img src="assets/icons/Shoping-cart.webp" alt="Кошик" width="24" height="24">
+                    <span id="cart-count" class="absolute -right-1.5 -top-1.5 hidden min-h-[20px] min-w-[20px] items-center justify-center rounded-full bg-[#00B884] px-1 text-xs font-bold text-[#111619]">0</span>
+                </button>
+                <button id="theme-toggle" type="button" aria-label="Перемкнути тему" aria-pressed="false" class="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#DEE2E6] bg-white text-[#111619] transition-colors hover:bg-[#F1F3F5] focus-visible:ring-[3px] focus-visible:ring-[#00B884] dark:border-[#343A40] dark:bg-[#1A2026] dark:text-white dark:hover:bg-[#283236]">
+                    <svg data-theme-icon="sun" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+                    <svg data-theme-icon="moon" class="hidden h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+                </button>
+                <details class="group relative md:hidden">
+                    <summary class="flex min-h-[44px] min-w-[44px] cursor-pointer list-none items-center justify-center rounded-lg bg-[#111619] text-white" aria-label="Відкрити меню">
+                        <span class="sr-only">Відкрити меню</span>
+                        <span class="grid gap-[5px]" aria-hidden="true">
+                            <span class="block h-[2px] w-5 rounded bg-current"></span>
+                            <span class="block h-[2px] w-5 rounded bg-current"></span>
+                            <span class="block h-[2px] w-5 rounded bg-current"></span>
+                        </span>
+                    </summary>
+                    <nav class="absolute right-0 top-full z-50 mt-2 hidden min-w-56 flex-col gap-1 rounded-xl border border-[#dee2e6] bg-white p-2 shadow-lg dark:border-[#30363D] dark:bg-[#161B22] group-open:flex" aria-label="Мобільна навігація">
+                        <a class="flex min-h-[44px] items-center rounded-md px-3 text-sm text-[#111619] hover:bg-[#f1f3f5]" href="index.html">Головна</a>
+                        <a class="flex min-h-[44px] items-center rounded-md px-3 text-sm text-[#111619] hover:bg-[#f1f3f5]" href="catalog.html">Каталог і 3D</a>
+                        <a class="flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-[#007b59] hover:bg-[#f1f3f5]" href="about.html" aria-current="page">Про майстерню</a>
+                        <a class="flex min-h-[44px] items-center rounded-md px-3 text-sm text-[#111619] hover:bg-[#f1f3f5]" href="contacts.html">Контакти</a>
+                        <a class="flex min-h-[44px] items-center justify-center rounded-lg bg-[#00B884] px-3 font-semibold text-[#111619]" href="catalog.html#configurator">Створити окуляри</a>
+                    </nav>
+                </details>
+            </div>
+        </header>
+
+        <main>
+            <section class="content-block" id="why-us" aria-labelledby="why-us-title">
+                <div class="block-heading">
+                    <p class="eyebrow">Про майстерню</p>
+                    <h1 id="why-us-title">Онлайн-вибір окулярів — без стресу й сюрпризів</h1>
+                </div>
+                <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-[1.2fr_0.8fr]">
+                    <div class="space-y-4 text-[#5C646C]">
+                        <p>Ясний Погляд — майстерня кастомної оптики, що знімає стрес при замовленні окулярів онлайн. Інтерактивний 3D-конструктор допомагає роздивитися оправу й налаштувати її під себе, а вартість змінюється разом із вибором матеріалів і лінз.</p>
+                        <p>Оберіть безгвинтовий титан або натуральний біоацетат, додайте лазерне гравіювання дужок і завантажте фото чи PDF рецепта для автоматичної OCR-перевірки. Ми виготовляємо оправи з урахуванням ваших індивідуальних параметрів і рецепта.</p>
+                    </div>
+                    <ul class="grid grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-1">
+                        <li class="rounded-2xl border border-[#DEE2E6] bg-white p-4 dark:border-[#30363D] dark:bg-[#161B22]"><strong class="block font-[var(--font-heading)] text-xl text-[#007B59] dark:text-[#00D69B]">100%</strong><span class="text-sm text-[#5C646C] dark:text-[#B1BAC4]">точність за OCR-рецептом</span></li>
+                        <li class="rounded-2xl border border-[#DEE2E6] bg-white p-4 dark:border-[#30363D] dark:bg-[#161B22]"><strong class="block font-[var(--font-heading)] text-xl text-[#007B59] dark:text-[#00D69B]">30 днів</strong><span class="text-sm text-[#5C646C] dark:text-[#B1BAC4]">адаптації до нових лінз</span></li>
+                        <li class="rounded-2xl border border-[#DEE2E6] bg-white p-4 dark:border-[#30363D] dark:bg-[#161B22]"><strong class="block font-[var(--font-heading)] text-xl text-[#007B59] dark:text-[#00D69B]">Львів</strong><span class="text-sm text-[#5C646C] dark:text-[#B1BAC4]">ручне фінішування оправ</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="content-block" aria-labelledby="video-title">
+                <div class="block-heading">
+                    <p class="eyebrow">Знайомство з конструктором</p>
+                    <h2 id="video-title">Подивіться, як створити оправу у 3D</h2>
+                </div>
+                <figure class="w-full" style="width: 100%; margin: 0;">
+                    <div class="relative aspect-video w-full overflow-hidden rounded-2xl">
+                        <iframe class="absolute inset-0 h-full w-full border-0" src="https://www.youtube-nocookie.com/embed/EXwWchpRtCw" title="Відеоогляд створення та 3D-дизайну кастомних окулярів — Ясний Погляд" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <figcaption class="mt-3 text-sm text-[#5C646C]">Відеоогляд створення та 3D-дизайну кастомних окулярів. Джерело: <a class="inline-flex min-h-[44px] items-center text-[#007B59] underline" href="https://www.youtube.com/watch?v=EXwWchpRtCw" target="_blank" rel="noopener noreferrer">YouTube</a>.</figcaption>
+                </figure>
+            </section>
+
+            <section class="guarantees content-block" aria-labelledby="guarantees-title">
+                <div class="block-heading">
+                    <p class="eyebrow">Якість і турбота</p>
+                    <h2 id="guarantees-title">Впевненість у кожній деталі</h2>
+                </div>
+                <div class="card-grid">
+                    <article class="info-card">
+                        <span class="guarantee-icon" aria-hidden="true"><img src="assets/icons/shield-check.png" alt="" aria-hidden="true" width="48" height="48" loading="lazy"></span>
+                        <span class="card-number" aria-hidden="true">01</span>
+                        <h3>Преміум матеріали — титан та біоацетат</h3>
+                    </article>
+                    <article class="info-card">
+                        <span class="guarantee-icon" aria-hidden="true"><img src="assets/icons/document-check.png" alt="" aria-hidden="true" width="48" height="48" loading="lazy"></span>
+                        <span class="card-number" aria-hidden="true">02</span>
+                        <h3>100% відповідність рецепту (OCR)</h3>
+                    </article>
+                    <article class="info-card">
+                        <span class="guarantee-icon" aria-hidden="true"><img src="assets/icons/award-star.png" alt="" aria-hidden="true" width="48" height="48" loading="lazy"></span>
+                        <span class="card-number" aria-hidden="true">03</span>
+                        <h3>30 днів гарантії адаптації</h3>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="bg-[#0F1215] text-[#E9ECEF]">
+        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+                <div>
+                    <a class="inline-flex min-h-[44px] items-center rounded-md" href="index.html" aria-label="Ясний Погляд — на головну">
+                        <img src="assets/icons/logo-white.svg" alt="Логотип Ясний Погляд" width="100" height="46" loading="lazy">
+                    </a>
+                    <p class="mt-4 max-w-xs text-sm leading-relaxed text-[#E9ECEF]">Майстерня кастомної оптики з 3D-конструктором, AR-приміркою та індивідуальними лінзами за рецептом.</p>
+                </div>
+                <nav aria-label="Додаткова навігація">
+                    <h2 class="font-[var(--font-heading)] text-lg font-semibold text-white">Навігація</h2>
+                    <ul class="mt-3 space-y-1 text-sm">
+                        <li><a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="index.html">Головна</a></li>
+                        <li><a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="catalog.html">Каталог оправ</a></li>
+                        <li><a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="catalog.html#configurator">Калькулятор 3D</a></li>
+                        <li><a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="about.html">Про майстерню</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Підтримка">
+                    <h2 class="font-[var(--font-heading)] text-lg font-semibold text-white">Підтримка</h2>
+                    <ul class="mt-3 space-y-1 text-sm">
+                        <li><a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="about.html#guarantees-title">Гарантія</a></li>
+                        <li><a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="contacts.html#location">Шоурум і графік</a></li>
+                        <li><a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="mailto:hello@yasnyy.com">Допомога</a></li>
+                        <li><a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="index.html#testimonials">Відгуки</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2 class="font-[var(--font-heading)] text-lg font-semibold text-white">Контакти</h2>
+                    <address class="mt-3 not-italic text-sm">
+                        <a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="tel:+380000000000">+38 (000) 000-00-00</a>
+                        <a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="mailto:hello@yasnyy.com">hello@yasnyy.com</a>
+                        <a class="flex min-h-[44px] items-center rounded-md px-2 hover:text-white" href="contacts.html#location">м. Львів, пл. Ринок, 1</a>
+                    </address>
+                </div>
+            </div>
+            <div class="mt-10 border-t border-[#343A40] pt-6">
+                <p class="text-center text-xs text-[#E9ECEF]">© 2026 Ясний Погляд (YASNYY). Усі права захищено.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

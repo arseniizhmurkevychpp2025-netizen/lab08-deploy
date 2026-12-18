@@ -889,3 +889,158 @@ button:focus-visible {
     }
 }
 
+/* Dark theme */
+:root.dark {
+    color-scheme: dark;
+    --color-primary: #f0f6fc;
+    --color-primary-hover: #d5dde5;
+    --color-secondary: #b1bac4;
+    --color-background: #0f1215;
+    --color-background-hero: #161b22;
+    --color-surface: #161b22;
+    --color-surface-elevated: #1a2026;
+    --color-text: #f0f6fc;
+    --color-text-secondary: #b1bac4;
+    --color-text-accent: #00d69b;
+    --color-text-inverse: #111619;
+    --color-text-inverse-muted: rgba(240, 246, 252, 0.72);
+    --color-border: #30363d;
+    --color-overlay-subtle: rgba(240, 246, 252, 0.08);
+    --color-accent-tint: rgba(0, 214, 155, 0.12);
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.24);
+    --focus-ring: 0 0 0 3px #161b22, 0 0 0 6px #00d69b;
+}
+
+:root.dark body {
+    background: #0f1215;
+    color: #f0f6fc;
+}
+
+:root.dark h1,
+:root.dark h2,
+:root.dark h3 {
+    color: #f0f6fc;
+}
+
+:root.dark p,
+:root.dark figcaption,
+:root.dark address {
+    color: #b1bac4;
+}
+
+:root.dark header {
+    border-color: #30363d;
+    background-color: #0f1215;
+}
+
+:root.dark header nav a {
+    color: #b1bac4;
+}
+
+:root.dark header nav a:hover,
+:root.dark header nav a[aria-current="page"] {
+    color: #00d69b;
+}
+
+:root.dark header nav a:hover {
+    background-color: #283236;
+}
+
+:root.dark #cart-button {
+    background-color: #1a2026;
+}
+
+:root.dark header details > summary {
+    background-color: #30363d;
+}
+
+:root.dark label,
+:root.dark legend {
+    color: #f0f6fc;
+}
+
+:root.dark .hero,
+:root.dark .preview,
+:root.dark .pre-footer-cta,
+:root.dark .info-card,
+:root.dark .guarantees .info-card,
+:root.dark .guarantee-icon,
+:root.dark .image-placeholder,
+:root.dark #configurator,
+:root.dark #feedbackForm,
+:root.dark #successDialog {
+    border-color: #30363d;
+    background-color: #161b22;
+    color: #f0f6fc;
+}
+
+:root.dark .hero-description,
+:root.dark .content-block p,
+:root.dark .info-card p,
+:root.dark .mobile-menu-section-title {
+    color: #b1bac4;
+}
+
+:root.dark .eyebrow,
+:root.dark .card-number,
+:root.dark .menu-arrow,
+:root.dark .preview-copy a:not(.btn-accent) {
+    color: #00d69b;
+}
+
+:root.dark .content-block a:not(.btn-accent):not(.button-primary):not(.button) {
+    color: #00d69b;
+}
+
+:root.dark .info-card h3,
+:root.dark .block-heading h1,
+:root.dark .block-heading h2 {
+    color: #f0f6fc;
+}
+
+:root.dark .btn-outline,
+:root.dark .button-outline {
+    border-color: #b1bac4;
+    color: #f0f6fc;
+}
+
+:root.dark .btn-accent {
+    color: #111619;
+}
+
+:root.dark input,
+:root.dark select,
+:root.dark textarea {
+    border-color: #30363d;
+    background-color: #1a2026;
+    color: #f0f6fc;
+}
+
+:root.dark input::placeholder,
+:root.dark textarea::placeholder {
+    color: #b1bac4;
+    opacity: 1;
+}
+
+:root.dark option {
+    background-color: #1a2026;
+    color: #f0f6fc;
+}
+
+:root.dark input[type="checkbox"],
+:root.dark input[type="radio"] {
+    accent-color: #00d69b;
+}
+
+:root.dark [role="alert"] {
+    color: #fca5a5;
+}
+
+:root.dark #successDialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.72);
+}
+
+:root.dark .site-footer {
+    border-color: #30363d;
+}
+
